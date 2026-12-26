@@ -1,7 +1,9 @@
 # Releasing
 
 Run release commands from the repository root in the Nix development environment.
-The deployment task uploads the website and relay; extension store uploads and review submissions are manual.
+`vp run deploy` uploads the website and relay; `vp run publish:stores` uploads and submits the
+built extension archives to Firefox Add-ons, Microsoft Edge Add-ons, and the Chrome Web Store via
+their official APIs.
 
 ## Validate and deploy
 
@@ -26,7 +28,33 @@ permission prompts by hand. With two peers, verify create, share, join, chat, pl
 against production, including recovery after a page replaces or removes its video player. Close
 both staging browsers when finished.
 
-## Download the archives
+## Publish via store APIs
+
+Store credentials live outside the repository in `~/.config/jelly-party/store-publish.env` (`0600`,
+or override with `JELLY_STORE_ENV_FILE` / `--env-file`):
+
+```ini
+AMO_JWT_ISSUER=...
+AMO_JWT_SECRET=...
+EDGE_PRODUCT_ID=...
+EDGE_CLIENT_ID=...
+EDGE_API_KEY=...
+CHROME_PUBLISHER_ID=...
+CHROME_SERVICE_ACCOUNT_FILE=~/.config/jelly-party/chrome-service-account.json
+```
+
+Verify archive hashes and API auth without uploading, or submit directly to all three stores:
+
+```sh
+vp run publish:stores -- --dry-run
+vp run publish:stores
+```
+
+Use `--only firefox,edge,chrome` to target a subset of stores, or `--draft` to validate/upload
+without submitting for review. Microsoft Edge Publish API v1.1 keys expire every 72 days and must
+be rotated in Partner Center.
+
+## Manual fallback
 
 The build leaves four ZIPs in `artifacts/`, with SHA-256 hashes printed by the packaging task:
 

@@ -65,6 +65,10 @@ export default defineConfig({
         command: "vp exec node scripts/smoke-production.ts",
         cache: false,
       },
+      "publish:stores": {
+        command: "vp exec node scripts/publish-stores.ts",
+        cache: false,
+      },
       "assets:store": {
         command:
           'vp exec concurrently --kill-others --success first "vp run test:web" "vp exec node scripts/capture-store-assets.ts" --names "web,capture" --prefix-colors "green,magenta"',
