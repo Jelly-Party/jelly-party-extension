@@ -46,7 +46,7 @@
                 # Playwright directory differs between Intel and Apple Silicon releases.
                 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
               else
-                "${pkgs.playwright-driver.browsers}/chromium-1248/${chromiumPlatform}/chrome";
+                "${pkgs.playwright-driver.browsers}/chromium-1255/${chromiumPlatform}/chrome";
             FIREFOX_BIN =
               if pkgs.stdenv.hostPlatform.isDarwin then
                 "/Applications/Firefox.app/Contents/MacOS/firefox"

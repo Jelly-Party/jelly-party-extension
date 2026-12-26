@@ -318,11 +318,16 @@ async function closeNativeSidebar(driver: FirefoxDriver): Promise<void> {
   await driver.setContext(firefox.Context.CHROME);
   try {
     const result = await driver.executeScript<false | Record<string, unknown>>(`
-      // The revamped sidebar renders its close control inside the panel header.
+      // The revamped sidebar renders its close control inside the panel header,
+      // which lives in chrome (#sidebar-panel-header) in newer Firefox builds and
+      // inside #sidebar's contentDocument in earlier builds.
+      const panelHeader =
+        document.getElementById("sidebar-panel-header") ??
+        document.getElementById("sidebar")?.contentDocument?.querySelector("sidebar-panel-header");
       const button = SidebarController.sidebarRevampEnabled
-        ? document.getElementById("sidebar")?.contentDocument
-          ?.querySelector("sidebar-panel-header")?.shadowRoot
-          ?.querySelector('moz-button[data-l10n-id="sidebar-panel-header-close-button"]')
+        ? panelHeader?.shadowRoot?.querySelector(
+            'moz-button[data-l10n-id="sidebar-panel-header-close-button"]',
+          )
         : document.getElementById("sidebar-close");
       if (!button) return false;
       button.click();
